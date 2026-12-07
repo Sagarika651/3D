@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Become A Creator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .form-card {
+      background: #ffffff;
+      padding: 35px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .form-card h2 {
+      color: #1a1b4e;
+      font-size: 22px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-card p {
+      color: #6c757d;
+      font-size: 13px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #f107a3;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-image: linear-gradient(90deg, #f107a3, #ff5252);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(241, 7, 163, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+
+  <div class="form-card">
+  <h2>Creator Application</h2>
+  <p>Join our creator network and collaborate with top brands.</p>
+
+  <!-- Combined into one single form -->
+  <form class="standalone-form" action="https://formspree.io/f/xwlendoe" method="POST">
+    
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required placeholder="John Doe">
+    </div>
+  <!--<div class="form-card">
+    <h2>Creator Application</h2>
+    <p>Join our creator network and collaborate with top brands.</p>
+
+    <!-- You can point action to formspree.io or your backend endpoint 
+     <form class="standalone-form" action="https://formspree.io/f/mdaqjnaj" method="POST"></form>
+    <form action="#" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="John Doe">
+      </div>-->
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required placeholder="john@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="handle">Instagram / YouTube Handle</label>
+        <input type="text" id="handle" name="handle" required placeholder="@username">
+      </div>
+
+      <div class="form-group">
+        <label for="category">Niche / Category</label>
+        <select id="category" name="category" required>
+          <option value="">Select Category</option>
+          <option value="fashion">Fashion & Lifestyle</option>
+          <option value="tech">Tech & Gaming</option>
+          <option value="fitness">Fitness & Health</option>
+          <option value="beauty">Beauty & Makeup</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Application</button>
+    </form>
+  </div>
+
+</body>
+</html>

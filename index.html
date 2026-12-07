@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIRVIGH | Influencer Marketing &amp; PR</title>
+<meta name="description" content="NIRVIGH is an influencer marketing and PR agency from Assam, India, connecting brands with the right creators.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, premium, warm — an agency that makes brands shine
+   IDEA: a creator constellation orbiting the gold NIRVIGH mark
+   PICTURE: a live 3D gold N with creator nodes linked to it, reacting to scroll and pointer
+   COLOUR and TYPE: soft plum ground (a lighter dark), brand gold, magenta from the old site as the sharp accent; Sora + Inter
+   LAYOUT: fixed 3D stage behind glassy sections; hero text left, mark right; stacks on phones */
+:root{color-scheme:dark;--bg:#221828;--bg2:#2e2235;--panel:rgba(54,40,62,.55);--line:rgba(232,196,120,.2);--ink:#f6f0e8;--mute:#cdc4d2;--gold:#e2b45c;--gold2:#f6d9a0;--pink:#ff4f93;--btn1:#f6d9a0;--btn2:#e2b45c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1100px 700px at 78% 8%,#43264d 0%,transparent 60%),radial-gradient(900px 600px at 10% 40%,#302238 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:19px}
+a{color:inherit}p{margin:0}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{position:relative;padding:clamp(64px,9vw,120px) 0}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;color:#1b1006;background:linear-gradient(135deg,var(--btn1),var(--btn2));box-shadow:0 10px 26px -12px rgba(180,120,30,.55);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(180,120,30,.7)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.glass{box-shadow:0 18px 40px -24px rgba(0,0,0,.35);background:var(--panel);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .glow{position:fixed;left:0;top:0;width:400px;height:400px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(246,217,160,.10),transparent 65%);mix-blend-mode:screen}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.on{background:rgba(34,24,40,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px Sora,sans-serif;letter-spacing:.06em}
+.brand img{width:36px;height:36px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:10px 11px;border-radius:10px;text-decoration:none;color:var(--mute);font-size:15px}
+.nav a:hover,.nav a.cur{color:var(--ink);background:rgba(255,255,255,.07)}
+.menu{display:none;margin-left:auto;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:1020px){.bar .btn{display:none}}
+@media(max-width:860px){.menu{display:block}.nav{position:fixed;inset:72px 0 auto;flex-direction:column;padding:12px max(5vw,18px) 20px;background:rgba(34,24,40,.98);border-bottom:1px solid var(--line);display:none}.nav.open{display:flex}.nav a{padding:14px 12px;font-size:17px}}
+</style>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="NIRVIGH home"><img src="assets/img/logo.png" alt="" width="36" height="36">NIRVIGH</a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#planner">Planner</a><a href="#creators">Creators</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact" data-tab="brand">Book free strategy call</a>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 60px}
+.hero .wrap{width:100%}
+.kicker{color:var(--gold2);font-weight:600;font-size:15px;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,78px);max-width:13ch;margin-bottom:22px}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold2),var(--gold) 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{max-width:52ch;margin-bottom:32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px;max-width:640px}
+.stat{padding:16px 18px;border-radius:16px}
+.stat b{display:block;font:700 clamp(24px,3vw,32px) Sora,sans-serif;color:var(--gold2)}
+.stat span{color:var(--mute);font-size:13px}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--mute);font-size:13px;text-decoration:none}
+@media(max-width:860px){.hero{align-items:flex-end;padding-top:46svh}.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg) 62%);z-index:-1}.hint{display:none}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero" id="home">
+  <div class="wrap">
+    <p class="kicker">India's emerging influencer marketing &amp; PR agency</p>
+    <h1>Turn your brand into the next <em>success story</em></h1>
+    <p class="lead">At NIRVIGH, we connect ambitious brands with influential creators to deliver campaigns that inspire, engage and drive measurable business growth — from influencer marketing to PR and digital campaigns.</p>
+    <div class="cta">
+      <a class="btn" href="#contact" data-tab="brand">Let's grow your brand →</a>
+      <a class="btn ghost" href="#work">View campaigns</a>
+    </div>
+    <div class="stats">
+      <div class="stat glass"><b data-count="10">10+</b><span>Brand collaborations</span></div>
+      <div class="stat glass"><b data-count="100">100+</b><span>Verified creators</span></div>
+      <div class="stat glass"><b data-count="50">50+</b><span>Projects launched</span></div>
+      <div class="stat glass"><b data-count="98" data-suffix="%">98%</b><span>Client satisfaction</span></div>
+    </div>
+  </div>
+  <a class="hint" href="#why">Scroll to explore ↓</a>
+</section>
+
+<style>
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:clamp(28px,4vw,52px)}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.why li{display:flex;gap:14px;align-items:flex-start;color:var(--mute)}
+.why li b{color:var(--ink);display:block;margin-bottom:2px}
+.dot{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(226,180,92,.14);color:var(--gold2);font-weight:700}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="why glass">
+      <div>
+        <h2 style="margin-bottom:18px">Why brands choose NIRVIGH</h2>
+        <p class="lead">We don't just execute campaigns — we create meaningful collaborations that strengthen brands, build trust and deliver measurable results. Trusted by growing brands.</p>
+      </div>
+      <ul>
+        <li><span class="dot">✓</span><div><b>Creators who fit</b>Chosen on audience demographics, engagement quality, content relevance and brand alignment.</div></li>
+        <li><span class="dot">✓</span><div><b>End-to-end management</b>Creator communication, deliverables, approvals and the publishing schedule — handled.</div></li>
+        <li><span class="dot">✓</span><div><b>Reports you can use</b>Every campaign ends with reach, engagement and campaign insights.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:1100px}
+.card{padding:28px;display:flex;flex-direction:column;gap:14px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease,border-color .25s}
+.card:hover{border-color:rgba(226,180,92,.5)}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(246,217,160,.22),rgba(255,61,139,.18));transform:translateZ(30px)}
+.card .ic svg{width:26px;height:26px;stroke:var(--gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{transform:translateZ(20px)}
+.card p{color:var(--mute)}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.card .more{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--gold2);font:600 15px Inter,sans-serif;cursor:pointer;padding:12px 0;min-height:44px}
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head"><div><h2>What we do</h2></div><p class="lead">Marketing solutions designed for brand growth. We combine strategy, creativity and technology to help brands reach the right audience and achieve measurable business outcomes.</p></div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;perspective:1200px;counter-reset:s}
+.step{padding:26px;position:relative;transform:rotateY(-14deg) translateZ(calc(var(--i)*14px));transform-origin:left center;transition:transform .5s}
+.steps:hover .step,.step:focus-within{transform:none}
+.step .n{font:700 44px Sora,sans-serif;background:linear-gradient(var(--gold2),rgba(226,180,92,.15));-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:12px}
+.step p{color:var(--mute);margin-top:10px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{transform:none}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head"><h2>Our process</h2><p class="lead">Every campaign follows a structured process built for creativity, collaboration and measurable results.</p></div>
+    <div class="steps">
+      <div class="step glass" style="--i:0"><span class="n">01</span><h3>Discovery call</h3><p>Understanding your brand, goals, audience and campaign objectives.</p></div>
+      <div class="step glass" style="--i:1"><span class="n">02</span><h3>Strategy &amp; planning</h3><p>A customised campaign strategy aligned with your marketing objectives.</p></div>
+      <div class="step glass" style="--i:2"><span class="n">03</span><h3>Creator selection</h3><p>Creators whose audience genuinely matches your target customers.</p></div>
+      <div class="step glass" style="--i:3"><span class="n">04</span><h3>Execution &amp; reporting</h3><p>Collaborations, approvals, publishing — then insights and a performance report.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.plan{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.qs{padding:clamp(22px,3vw,36px);display:grid;gap:26px}
+.q h3{font-size:16px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.q h3 span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(226,180,92,.16);color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-checked=true],.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#1b1006;border-color:transparent;transform:translateY(-1px)}
+.brief{padding:clamp(22px,3vw,34px);position:sticky;top:96px;background:linear-gradient(160deg,rgba(226,180,92,.14),rgba(255,61,139,.08) 60%),var(--panel)}
+.brief h3{font-size:22px;margin-bottom:4px}
+.brief .sub{color:var(--mute);font-size:14px;margin-bottom:18px}
+.brief dl{margin:0 0 18px;display:grid;gap:10px}
+.brief dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.brief dt{color:var(--mute);font-size:14px}.brief dd{margin:0;font-weight:500}
+.brief dd.empty{color:var(--mute);font-weight:400;font-style:italic}
+.sug{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px;min-height:30px}
+.sug span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(226,180,92,.5);color:var(--gold2)}
+.meter{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .4s}
+.brief .row{display:flex;gap:10px;flex-wrap:wrap}
+.brief .btn[disabled]{opacity:.45;pointer-events:none}
+.link{background:none;border:0;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;min-height:44px;text-decoration:underline}
+@media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.brief{position:static}}
+</style>
+<section class="band" id="planner">
+  <div class="wrap">
+    <div class="head"><h2>Plan your campaign in 30 seconds</h2><p class="lead">Pick what you need and we'll turn it into a brief. Send it to us and we'll come back with a plan for your goals and budget.</p></div>
+    <div class="plan">
+      <div class="qs glass" id="qs"></div>
+      <aside class="brief glass" aria-live="polite">
+        <h3>Your campaign brief</h3>
+        <p class="sub" id="bstate">Pick a goal to start.</p>
+        <div class="meter"><i id="bmeter"></i></div>
+        <dl id="bdl"></dl>
+        <p style="font-size:14px;color:var(--mute)">Services that fit</p>
+        <div class="sug" id="bsug"></div>
+        <div class="row"><button class="btn" id="bsend" disabled>Send this brief →</button><button class="link" id="breset">Start over</button></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
+.case{padding:clamp(24px,3vw,40px)}
+.case .tag{color:var(--gold2);font-size:14px;font-weight:600}
+.case h3{font-size:clamp(22px,2.4vw,28px);margin:8px 0 14px}
+.case p{color:var(--mute)}
+.case ul{padding-left:18px;color:var(--mute);margin:16px 0 22px}.case li{margin:6px 0}.case li b{color:var(--ink)}
+.ringbox{position:relative;height:470px;perspective:1300px}
+.ring{position:absolute;left:50%;top:44%;width:190px;height:230px;margin:-115px 0 0 -95px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(var(--a,0deg));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;text-decoration:none;backface-visibility:hidden;transform:rotateY(calc(var(--i)*45deg)) translateZ(300px)}
+.tile img,.tile .ph{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:#fff}
+.tile .ph{display:grid;place-items:center;background:rgba(226,180,92,.12);color:var(--gold2);font:700 26px Sora,Inter,sans-serif}
+.tile b{font-family:Sora,Inter,sans-serif;font-size:17px}.tile span{color:var(--mute);font-size:13px}
+.tile .go{color:var(--gold2);font-size:13px;font-weight:600}
+.ringnav{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:12px}
+.ringnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.ringbox{height:auto;perspective:none}.ring{position:static;margin:0;width:auto;height:auto;transform:none!important;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.tile{position:static;transform:none;flex:0 0 200px;height:230px;scroll-snap-align:start}.ringnav{position:static;margin-top:12px}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Our work</h2><p class="lead">Campaigns that build brands. Every collaboration is crafted with creativity, strategy and measurable business objectives.</p></div>
+    <div class="work">
+      <article class="case glass">
+        <span class="tag">Case study</span>
+        <h3>CITYKART × NIRVIGH</h3>
+        <p>An influencer-driven campaign focused on increasing brand awareness and driving customer engagement — carefully selected creators with authentic content, resulting in strong digital visibility.</p>
+        <ul>
+          <li><b>Creator collaboration:</b> lifestyle and fashion creators making relatable content.</li>
+          <li><b>Campaign strategy:</b> integrated across Instagram, Reels and creator storytelling.</li>
+          <li><b>Campaign execution:</b> creator communication, deliverables and publishing schedule.</li>
+        </ul>
+        <a class="btn ghost" href="https://youtube.com/shorts/J_JHvl0ACQs" target="_blank" rel="noopener">Watch the campaign ↗</a>
+      </article>
+      <div class="ringbox" aria-roledescription="carousel" aria-label="Brands we've worked with">
+        <div class="ring" id="ring"></div>
+        <div class="ringnav"><button id="prev" aria-label="Previous brand">←</button><button id="next" aria-label="Next brand">→</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.join{padding:clamp(28px,5vw,64px);text-align:center;background:linear-gradient(135deg,rgba(226,180,92,.16),rgba(255,61,139,.12)),var(--panel)}
+.join .lead{margin:16px auto 26px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:0 0 30px}
+.pills li{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);font-size:14px}
+.pills li::before{content:"✓ ";color:var(--gold2)}
+</style>
+<section class="band" id="creators">
+  <div class="wrap">
+    <div class="join glass">
+      <h2>Join our creator network</h2>
+      <p class="lead">Work with leading brands through NIRVIGH. Collaborate with exciting brands across fashion, lifestyle, food, technology, beauty and more — whether you're a nano, micro or macro influencer, we connect you with campaigns that fit.</p>
+      <ul class="pills"><li>Paid brand collaborations</li><li>Long-term partnerships</li><li>Campaign support</li><li>Dedicated creator management</li></ul>
+      <a class="btn" href="#contact" data-tab="creator">Become a creator</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.revs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin}
+.rev{flex:0 0 min(360px,86vw);scroll-snap-align:start;padding:28px;display:flex;flex-direction:column;gap:18px}
+.rev .st{color:var(--gold);letter-spacing:2px}
+.rev q{color:var(--ink);font-size:16px;flex:1}
+.who{display:flex;align-items:center;gap:12px}.who img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#fff}
+.who small{display:block;color:var(--mute)}
+.arrows{display:flex;gap:10px}.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+</style>
+<section class="band" id="reviews">
+  <div class="wrap">
+    <div class="head"><h2>What our clients say</h2><div class="arrows"><button id="rp" aria-label="Previous review">←</button><button id="rn" aria-label="Next review">→</button></div></div>
+    <div class="revs" id="revs" tabindex="0" aria-label="Client testimonials"></div>
+  </div>
+</section>
+
+<style>
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.faq details{padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;padding:22px 0;font:600 17px Sora,sans-serif;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--gold2);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--mute);padding-bottom:22px}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Frequently asked questions</h2><p class="lead">Everything you need to know.</p></div>
+    <div class="faq">
+      <details class="glass"><summary>How do you select influencers?</summary><p>We carefully evaluate creators based on audience demographics, engagement quality, content relevance and brand alignment.</p></details>
+      <details class="glass"><summary>Can startups work with NIRVIGH?</summary><p>Absolutely. We work with startups, SMEs and established brands, creating customised marketing solutions based on their objectives and budgets.</p></details>
+      <details class="glass"><summary>How long does a campaign take?</summary><p>Depending on the campaign scope, execution typically ranges from one to four weeks.</p></details>
+      <details class="glass"><summary>Do you provide campaign reports?</summary><p>Yes. Every campaign concludes with a detailed performance report including reach, engagement and campaign insights.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+.direct{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px}
+.direct .lead{font-size:16px}
+.line{display:flex;gap:12px;align-items:flex-start;text-decoration:none;padding:12px;border-radius:14px;border:1px solid transparent}
+a.line:hover{border-color:var(--line);background:rgba(255,255,255,.05)}
+.line i{font-style:normal;flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(226,180,92,.14);color:var(--gold2)}
+.line small{display:block;color:var(--mute);font-size:13px}
+.formbox{padding:clamp(22px,3vw,40px)}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(0,0,0,.2);border:1px solid var(--line);margin-bottom:24px;width:fit-content;max-width:100%}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--btn1),var(--btn2));color:#1b1006}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form[hidden]{display:none}
+.f{display:flex;flex-direction:column;gap:6px}.f.w{grid-column:1/-1}
+label{font-size:13px;color:var(--mute);font-weight:500}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);font:16px Inter,sans-serif}
+select option{background:var(--bg2)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.msg{grid-column:1/-1;padding:14px 16px;border-radius:12px;font-size:15px;display:none}
+.msg.ok{display:block;background:rgba(80,200,140,.12);border:1px solid rgba(80,200,140,.4)}
+.msg.err{display:block;background:rgba(255,61,139,.1);border:1px solid rgba(255,61,139,.4)}
+form .btn{grid-column:1/-1;justify-self:start}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}.formbox{order:-1}.direct{gap:6px}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}form .btn{justify-self:stretch}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="head"><h2>Ready to grow?</h2><p class="lead">Whether you're launching a product, expanding your brand or looking for the right creators, tell us about it and we'll recommend the best strategy for your goals.</p></div>
+    <div class="contact">
+      <aside class="direct glass">
+        <h3>Talk to us directly</h3>
+        <a class="line" href="https://wa.me/916002607030" target="_blank" rel="noopener"><i>✆</i><span>WhatsApp<small>+91 60026 07030</small></span></a>
+        <a class="line" href="tel:+916002607030"><i>☎</i><span>Call<small>+91 60026 07030 · +91 70021 72680</small></span></a>
+        <a class="line" href="mailto:nirvigh.pragency@gmail.com"><i>✉</i><span>Email<small>nirvigh.pragency@gmail.com</small></span></a>
+        <a class="line" href="https://www.instagram.com/nirvigh_pr" target="_blank" rel="noopener"><i>◎</i><span>Instagram<small>@nirvigh_pr</small></span></a>
+        <div class="line"><i>⌖</i><span>Based in<small>Assam, India</small></span></div>
+      </aside>
+      <div class="formbox glass">
+        <div class="tabs" role="tablist">
+          <button role="tab" id="t-brand" aria-selected="true" aria-controls="f-brand">I'm a brand</button>
+          <button role="tab" id="t-creator" aria-selected="false" aria-controls="f-creator">I'm a creator</button>
+        </div>
+        <form id="f-brand" action="https://formspree.io/f/xkjwvljl" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="New brand enquiry — NIRVIGH website">
+          <div class="f"><label for="b-name">Full name *</label><input id="b-name" name="full_name" autocomplete="name" required></div>
+          <div class="f"><label for="b-email">Email *</label><input id="b-email" type="email" name="_replyto" autocomplete="email" required></div>
+          <div class="f"><label for="b-co">Company / brand</label><input id="b-co" name="company_name" autocomplete="organization"></div>
+          <div class="f"><label for="b-ph">Phone *</label><input id="b-ph" type="tel" name="phone" autocomplete="tel" required></div>
+          <div class="f w"><label for="b-svc">Service interested in</label><select id="b-svc" name="service"><option value="">Not sure yet — advise me</option></select></div>
+          <div class="f w"><label for="b-msg">Your goals</label><textarea id="b-msg" name="message" placeholder="What are you launching or promoting, and who do you want to reach?"></textarea></div>
+          <p class="msg" role="status"></p>
+          <button class="btn" type="submit">Send enquiry</button>
+        </form>
+        <form id="f-creator" action="https://formspree.io/f/xwlendoe" method="POST" novalidate hidden>
+          <input type="hidden" name="_subject" value="New creator application — NIRVIGH website">
+          <div class="f"><label for="c-name">Full name *</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="c-email">Email *</label><input id="c-email" type="email" name="email" autocomplete="email" required></div>
+          <div class="f"><label for="c-handle">Instagram / YouTube handle *</label><input id="c-handle" name="handle" placeholder="@username" required></div>
+          <div class="f"><label for="c-size">Followers</label><select id="c-size" name="followers"><option>Under 10K (nano)</option><option>10K–100K (micro)</option><option>100K–1M (macro)</option><option>1M+ (mega)</option></select></div>
+          <div class="f w"><label for="c-cat">Niche / category *</label><select id="c-cat" name="category" required><option value="">Select category</option><option>Fashion &amp; lifestyle</option><option>Beauty &amp; makeup</option><option>Food</option><option>Tech &amp; gaming</option><option>Fitness &amp; health</option><option>Travel</option><option>Education</option><option>Other</option></select></div>
+          <p class="msg" role="status"></p>
+          <button class="btn" type="submit">Submit application</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);background:rgba(26,18,31,.9);padding:56px 0 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:32px}
+.fgrid p{color:var(--mute);max-width:44ch;margin-top:14px}
+.fgrid h4{font:600 15px Sora,sans-serif;margin:0 0 12px}
+.fgrid nav{display:flex;flex-direction:column}
+.fgrid nav a{color:var(--mute);text-decoration:none;padding:6px 0}.fgrid nav a:hover{color:var(--gold2)}
+.soc{display:flex;gap:10px;margin-top:18px}.soc a{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;text-decoration:none;font-size:14px;font-weight:600}
+.copy{margin-top:40px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wa{position:fixed;right:18px;bottom:18px;z-index:15;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;font-size:26px;text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
+@media(max-width:700px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#home"><img src="assets/img/logo.png" alt="" width="36" height="36">NIRVIGH</a>
+        <p>NIRVIGH is an influencer marketing and PR agency helping brands connect with the right creators, build authentic campaigns and achieve measurable business growth.</p>
+        <div class="soc">
+          <a href="https://www.instagram.com/nirvigh_pr" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/profile.php?id=61579740362916" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://whatsapp.com/channel/0029Vb69Srq4Crfc0WNh0H2K" target="_blank" rel="noopener" aria-label="WhatsApp channel">WA</a>
+          <a href="https://www.youtube.com/channel/UCjpVnlov8l0ato4x7Tpww_Q" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+      <div><h4>Company</h4><nav aria-label="Company"><a href="#why">About</a><a href="#work">Campaigns</a><a href="#creators">For creators</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div>
+      <div><h4>Services</h4><nav aria-label="Services" id="fsvc"></nav></div>
+    </div>
+    <div class="copy"><span>© 2026 NIRVIGH PR Agency. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/916002607030" target="_blank" rel="noopener" aria-label="Chat with NIRVIGH on WhatsApp">✆</a>
+
+<script>
+{
+const icon={
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5c2.4.2 4 1.7 4.5 4.5"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+ film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/>'};
+const svcs=[
+ ['Influencer Marketing','users','Connect your brand with authentic creators who influence purchasing decisions and build meaningful engagement.',['Creator discovery','Campaign management','Performance reports','UGC campaigns']],
+ ['Social Media Marketing','heart','Build a strong online presence through strategic content, paid promotions and audience engagement.',['Content strategy','Instagram growth','Facebook marketing','Branding']],
+ ['Brand Campaigns','flag','End-to-end campaign planning that combines creators, storytelling and digital media to maximise impact.',['Campaign planning','Brand activations','Product launches','Event promotions']],
+ ['Public Relations','mic','Strengthen your reputation through media outreach, storytelling and strategic brand positioning.',['Press coverage','Brand reputation','Media relations','Crisis communication']],
+ ['Paid Advertising','target','Reach the right audience faster with data-driven advertising across Meta, Google and YouTube.',['Meta Ads','Google Ads','Lead generation','ROI optimisation']],
+ ['Content Production','film','High-quality visuals, videos and branded content crafted to elevate your digital presence.',['Reels','Product shoots','Brand films','Photography']]];
+document.getElementById('svc').innerHTML=svcs.map(([t,i,d,l])=>`<article class="card glass"><div class="ic"><svg viewBox="0 0 24 24">${icon[i]}</svg></div><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="more" data-svc="${t}">Enquire about this →</button></article>`).join('');
+document.getElementById('b-svc').innerHTML+=svcs.map(s=>`<option>${s[0]}</option>`).join('');
+document.getElementById('fsvc').innerHTML=svcs.map(s=>`<a href="#services">${s[0]}</a>`).join('');
+
+const brands=[['Citykart','Influencer marketing','citykart','https://youtube.com/shorts/J_JHvl0ACQs'],['Partho Traders','Brand collaboration','partho'],['Mondal & Sons','Brand promotion','mondal'],['Swiggy Instamart','Influencer marketing','instamart'],['Hero MotoCorp','Influencer marketing','hero'],['GlowZone','Brand collaboration','glowzone'],['Raj Driving','Content creation','raj'],['Your brand next','Launching soon','']];
+document.getElementById('ring').innerHTML=brands.map(([n,k,img,url],i)=>{const inner=`${img?`<img src="assets/img/${img}.png" alt="" loading="lazy">`:'<div class="ph">+</div>'}<b>${n.replace('&','&amp;')}</b><span>${k}</span>${url?'<span class="go">Watch ↗</span>':''}`;return url?`<a class="tile glass" style="--i:${i}" href="${url}" target="_blank" rel="noopener">${inner}</a>`:(img?`<div class="tile glass" style="--i:${i}">${inner}</div>`:`<a class="tile glass" style="--i:${i}" href="#contact" data-tab="brand">${inner}</a>`)}).join('');
+
+const revs=[
+ ['NIRVIGH executed our influencer campaign with professionalism and attention to detail. Their creator network and campaign management made the entire process seamless.','Citykart Team','Marketing department','citykart'],
+ ['The team understood our requirements perfectly and delivered a campaign that genuinely connected with our audience. Highly recommended.','Partho Traders','Sales & marketing chief','partho'],
+ ['Professional communication, creative execution and timely delivery. Looking forward to more collaborations.','Mondal & Sons','Managing director','mondal'],
+ ['Working with NIRVIGH made our regional influencer rollout effortless. Their targeted creator selection helped us build genuine trust and visibility with modern riders. Highly recommended partner!','Hero MotoCorp','Store manager','hero'],
+ ['In quick commerce, speed and relevance are everything. NIRVIGH’s creator network helped us run high-impact, hyper-local campaigns that drove instant brand recall and order velocity across key markets.','Swiggy Instamart','Regional manager','instamart'],
+ ['NIRVIGH understood our luxury brand positioning from day one. Their creator campaigns brought us unmatched local reach and high-value clients. Exceptional execution!','GlowZone','Luxury salon','glowzone'],
+ ['As a driving school, trust is everything. NIRVIGH’s creator campaigns presented Raj Driving School in a relatable, highly approachable way, helping first-time drivers and parents trust us with confidence.','Raj Driving','Driving school','raj']];
+const R=document.getElementById('revs');
+R.innerHTML=revs.map(([q,n,r,img])=>`<figure class="rev glass" style="margin:0"><span class="st" aria-label="5 out of 5">★★★★★</span><q>${q}</q><figcaption class="who"><img src="assets/img/${img}.png" alt="" loading="lazy"><span><b>${n.replace('&','&amp;')}</b><small>${r.replace('&','&amp;')}</small></span></figcaption></figure>`).join('');
+const step=d=>R.scrollBy({left:d*(R.firstElementChild.offsetWidth+18),behavior:'smooth'});
+document.getElementById('rp').onclick=()=>step(-1);document.getElementById('rn').onclick=()=>step(1);
+R.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* 3D brand ring */
+const ring=document.getElementById('ring');let ri=0;
+const turn=d=>{ri+=d;if(innerWidth>900)ring.style.setProperty('--a',(-ri*45)+'deg');else{const t=ring.children[((ri%8)+8)%8];ring.scrollTo({left:t.offsetLeft-ring.offsetLeft,behavior:'smooth'})}};
+document.getElementById('prev').onclick=()=>turn(-1);document.getElementById('next').onclick=()=>turn(1);
+let ringAuto=setInterval(()=>{if(innerWidth>900&&!matchMedia('(prefers-reduced-motion: reduce)').matches)turn(1)},3500);
+ring.parentElement.addEventListener('pointerenter',()=>{clearInterval(ringAuto)});
+
+/* tilt cards */
+if(matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches){
+ document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.setProperty('--ry',(x*14)+'deg');c.style.setProperty('--rx',(-y*12)+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
+}
+
+/* nav: mobile menu, header state, current section */
+const nav=document.getElementById("nav"),mb=document.getElementById("menuBtn"),hdr=document.getElementById("top");
+const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'};
+mb.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+const links=[...nav.querySelectorAll('a')];
+const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>secObs.observe(s));
+
+/* tabs + jump-to-form buttons */
+const tabs={brand:document.getElementById('t-brand'),creator:document.getElementById('t-creator')};
+const show=k=>{for(const [n,b] of Object.entries(tabs)){b.setAttribute('aria-selected',n===k);document.getElementById('f-'+n).hidden=n!==k}};
+tabs.brand.onclick=()=>show('brand');tabs.creator.onclick=()=>show('creator');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)show(t.dataset.tab);const s=e.target.closest('[data-svc]');if(s){show('brand');document.getElementById('b-svc').value=s.dataset.svc;document.getElementById('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('b-name').focus({preventScroll:true}),700)}});
+
+/* forms: send to Formspree without leaving the page */
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{
+ e.preventDefault();const m=f.querySelector('.msg'),b=f.querySelector('button[type=submit]');m.className='msg';
+ const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
+ if(bad){m.className='msg err';m.textContent='Please fill in “'+f.querySelector(`label[for="${bad.id}"]`).textContent.replace(' *','')+'” correctly.';bad.focus();return}
+ b.disabled=true;const old=b.textContent;b.textContent='Sending…';
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;
+  f.reset();m.className='msg ok';m.textContent='Thank you! We’ve received your details and will get back to you within 24 hours.'}
+ catch(_){m.className='msg err';m.textContent='Sorry, it couldn’t be sent from here. Please WhatsApp or call +91 60026 07030, or email nirvigh.pragency@gmail.com.'}
+ b.disabled=false;b.textContent=old}));
+
+/* count-up stats */
+const cObs=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cObs.unobserve(en.target);const el=en.target,to=+el.dataset.count,suf=el.dataset.suffix||'+',t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
+
+/* campaign planner */
+const Q=[
+ {k:'goal',t:'What do you want to achieve?',o:['Brand awareness','Product launch','Sales & leads','Store footfall','Reputation & PR']},
+ {k:'niche',t:'What does your brand do?',o:['Fashion & lifestyle','Beauty & salon','Food & restaurants','Tech & apps','Fitness & health','Education','Automobile','Local business']},
+ {k:'tier',t:'Which creators?',o:['Nano (under 10K)','Micro (10K–100K)','Macro (100K–1M)','A mix — advise me']},
+ {k:'plat',t:'Where should it run?',o:['Instagram Reels','YouTube Shorts','YouTube','Facebook'],multi:1},
+ {k:'time',t:'When do you want to go live?',o:['Within a week','In 2–3 weeks','Next month','Just exploring']}];
+const SUG={'Brand awareness':['Influencer Marketing','Content Production','Social Media Marketing'],'Product launch':['Brand Campaigns','Influencer Marketing','Public Relations'],'Sales & leads':['Paid Advertising','Influencer Marketing'],'Store footfall':['Influencer Marketing','Brand Campaigns'],'Reputation & PR':['Public Relations','Social Media Marketing']};
+let pick={plat:[]};try{pick=Object.assign(pick,JSON.parse(localStorage.getItem('nv-plan')||'{}'))}catch(_){}
+const qs=document.getElementById('qs');
+qs.innerHTML=Q.map((q,i)=>`<div class="q"><h3><span>${i+1}</span>${q.t}</h3><div class="chips" role="${q.multi?'group':'radiogroup'}" aria-label="${q.t}">${q.o.map(o=>`<button class="chip" data-k="${q.k}" data-v="${o.replace('&','&amp;')}" ${q.multi?'aria-pressed':'role="radio" aria-checked'}="false">${o.replace('&','&amp;')}</button>`).join('')}</div></div>`).join('');
+const label={goal:'Goal',niche:'Industry',tier:'Creators',plat:'Platforms',time:'Go-live'};
+const brief=()=>{const lines=Q.map(q=>[label[q.k],q.multi?(pick.plat.length?pick.plat.join(', '):''):(pick[q.k]||'')]);return lines};
+const paint=()=>{
+ qs.querySelectorAll('.chip').forEach(c=>{const k=c.dataset.k,v=c.dataset.v,on=k==='plat'?pick.plat.includes(v):pick[k]===v;c.setAttribute(k==='plat'?'aria-pressed':'aria-checked',on)});
+ const ls=brief(),done=ls.filter(l=>l[1]).length;
+ document.getElementById('bdl').innerHTML=ls.map(([a,b])=>`<div><dt>${a}</dt><dd class="${b?'':'empty'}">${b?b.replace('&','&amp;'):'Not chosen yet'}</dd></div>`).join('');
+ document.getElementById('bmeter').style.width=(done/5*100)+'%';
+ document.getElementById('bstate').textContent=done===0?'Pick a goal to start.':done<5?`${done} of 5 answered — keep going, or send it as it is.`:'Ready to send. We’ll reply within 24 hours.';
+ const s=SUG[pick.goal]||[];document.getElementById('bsug').innerHTML=s.length?s.map(x=>`<span>${x}</span>`).join(''):'<span style="border-style:dashed;color:var(--mute)">Choose a goal</span>';
+ document.getElementById('bsend').disabled=!pick.goal;
+ try{localStorage.setItem('nv-plan',JSON.stringify(pick))}catch(_){}
+};
+qs.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k,v=c.dataset.v;
+ if(k==='plat'){pick.plat=pick.plat.includes(v)?pick.plat.filter(x=>x!==v):[...pick.plat,v]}else pick[k]=pick[k]===v?undefined:v;
+ paint();dispatchEvent(new CustomEvent('nv-burst'))});
+qs.addEventListener('keydown',e=>{const c=e.target.closest('[role=radio]');if(!c||!['ArrowRight','ArrowLeft'].includes(e.key))return;const sib=[...c.parentElement.children],n=sib[(sib.indexOf(c)+(e.key==='ArrowRight'?1:-1)+sib.length)%sib.length];n.focus();n.click()});
+document.getElementById('breset').onclick=()=>{pick={plat:[]};paint()};
+document.getElementById('bsend').onclick=()=>{
+ show('brand');const s=SUG[pick.goal]||[];document.getElementById('b-svc').value=s[0]||'';
+ document.getElementById('b-msg').value='Campaign brief from the website planner:\n'+brief().filter(l=>l[1]).map(([a,b])=>`• ${a}: ${b}`).join('\n')+(s.length?`\n• Suggested services: ${s.join(', ')}`:'')+'\n\nAnything else: ';
+ document.getElementById('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('b-name').focus({preventScroll:true}),700)};
+paint();
+
+/* magnetic buttons + cursor light (mouse only) */
+if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)').matches){
+ const glow=document.createElement('div');glow.className='glow';document.body.appendChild(glow);
+ addEventListener('pointermove',e=>{glow.style.transform=`translate(${e.clientX-200}px,${e.clientY-200}px)`},{passive:true});
+ document.querySelectorAll('.btn,.chip,.ringnav button,.arrows button').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});b.addEventListener('pointerleave',()=>{b.style.translate='0 0'})});
+}
+addEventListener('scroll',()=>hdr.classList.toggle("on",scrollY>30),{passive:true});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+if(window.THREE){
+const cv=document.getElementById('stage'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=innerWidth<860;
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x221828,0.035);
+const cam=new THREE.PerspectiveCamera(42,1,0.1,100);cam.position.set(0,0,10);
+
+/* studio reflections for the gold */
+const env=new THREE.Scene();
+env.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:0x3a2430,side:THREE.BackSide})));
+const panel=(c,w,h,x,y,z,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)};
+panel(0xfff1d6,10,4,0,9,2);panel(0xffe0a0,8,8,0,0,-9.5);panel(0xffc46b,3,8,-9,0,3);panel(0xff3d8b,3,6,9,-1,1);panel(0xffcf7a,4,1.5,3,3,9);
+const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,0.03).texture;
+
+/* the NIRVIGH mark */
+const t=0.5,s=new THREE.Shape();
+[[-1,-1.1],[-1+t,-1.1],[-1+t,0.5],[1-t,-1.1],[1,-1.1],[1,1.1],[1-t,1.1],[1-t,-0.5],[-1+t,1.1],[-1,1.1]].forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));
+const geo=new THREE.ExtrudeGeometry(s,{depth:0.45,bevelEnabled:true,bevelThickness:0.09,bevelSize:0.07,bevelSegments:4,curveSegments:2});geo.center();
+const gold=new THREE.MeshStandardMaterial({color:0xe8ad3e,metalness:1,roughness:0.28});
+const mark=new THREE.Mesh(geo,gold);
+const frame=new THREE.Mesh(new THREE.TorusGeometry(2.05,0.035,12,120),new THREE.MeshStandardMaterial({color:0xf6d9a0,metalness:1,roughness:0.3}));
+const frame2=new THREE.Mesh(new THREE.TorusGeometry(2.45,0.012,8,160),new THREE.MeshBasicMaterial({color:0xff3d8b,transparent:true,opacity:.55}));
+frame2.rotation.x=1.2;
+const hero=new THREE.Group();hero.add(mark,frame,frame2);scene.add(hero);
+scene.add(new THREE.AmbientLight(0xffffff,0.25));
+const key=new THREE.PointLight(0xffd59a,2.2,30);key.position.set(4,4,6);scene.add(key);
+const rim=new THREE.PointLight(0xff3d8b,2.2,30);rim.position.set(-5,-2,3);scene.add(rim);
+
+/* creator constellation */
+const N=small?60:130,nodes=[];
+const nm=new THREE.InstancedMesh(new THREE.SphereGeometry(0.045,12,12),new THREE.MeshStandardMaterial({metalness:.3,roughness:.4,emissive:0x331a10}),N);
+const pal=[0xf6d9a0,0xe2b45c,0xff3d8b,0xffffff],col=new THREE.Color(),dm=new THREE.Object3D();
+for(let i=0;i<N;i++){nodes.push({r:2.5+Math.random()*2.6,a:Math.random()*Math.PI*2,y:(Math.random()-.5)*4,sp:(.04+Math.random()*.12)*(Math.random()<.5?-1:1),s:.6+Math.random()*1.4});nm.setColorAt(i,col.setHex(pal[i%4]))}
+hero.add(nm);
+const L=N+Math.ceil(N/3),lp=new Float32Array(L*6),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
+const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xe2b45c,transparent:true,opacity:.15}));hero.add(lines);
+const dust=new THREE.BufferGeometry(),dp=new Float32Array((small?300:800)*3);for(let i=0;i<dp.length;i++)dp[i]=(Math.random()-.5)*40;
+dust.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const stars=new THREE.Points(dust,new THREE.PointsMaterial({color:0xf6d9a0,size:.035,transparent:true,opacity:.6}));scene.add(stars);
+
+/* morphing gold particle cloud */
+const C=small?2200:5200,cur=new Float32Array(C*3),tgt=new Float32Array(C*3),out=new Float32Array(C*3),spd=new Float32Array(C),cc=new Float32Array(C*3),sz=new Float32Array(C);
+const R=Math.random,TAU=Math.PI*2;
+const NP=[[-1,-1.1],[-1+t,-1.1],[-1+t,0.5],[1-t,-1.1],[1,-1.1],[1,1.1],[1-t,1.1],[1-t,-0.5],[-1+t,1.1],[-1,1.1]];
+const inside=(x,y,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[d,e]=poly[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+const STAR=[];for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2?1.05:2.6;STAR.push([Math.cos(a)*r,Math.sin(a)*r])}
+const gen={
+ N:()=>{let x,y;do{x=R()*2-1;y=R()*2.2-1.1}while(!inside(x,y,NP));return[x*1.08,y*1.08,(R()-.5)*.7]},
+ globe:()=>{const r=2.7;let th,ph;if(R()<.5){th=Math.round(R()*8)/8*Math.PI;ph=R()*TAU}else{ph=Math.round(R()*12)/12*TAU;th=R()*Math.PI}const j=.04;return[r*Math.sin(th)*Math.cos(ph)+(R()-.5)*j,r*Math.cos(th),r*Math.sin(th)*Math.sin(ph)+(R()-.5)*j]},
+ galaxy:()=>{const arm=Math.floor(R()*3),d=Math.pow(R(),.7)*3.4,a=arm*TAU/3+d*1.6,s=.35*(1-d/4);return[Math.cos(a)*d+(R()-.5)*s,(R()-.5)*.35*(1-d/4),Math.sin(a)*d+(R()-.5)*s]},
+ helix:()=>{const y=R()*6-3,a=y*1.9,side=R()<.5?0:Math.PI;if(R()<.18){const k=R()*2-1;return[Math.cos(a)*1.5*k,Math.round(y*3)/3,Math.sin(a)*1.5*k]}return[Math.cos(a+side)*1.5,y,Math.sin(a+side)*1.5]},
+ wave:()=>{const x=R()*7-3.5,z=R()*7-3.5;return[x,Math.sin(x*1.3)*.45+Math.cos(z*1.1)*.45-.3,z]},
+ ring:()=>{const a=R()*TAU,b=R()*TAU,r=R()<.8?.32:.06,Rr=R()<.8?2.6:3.3;return[(Rr+r*Math.cos(b))*Math.cos(a),r*Math.sin(b),(Rr+r*Math.cos(b))*Math.sin(a)]},
+ heart:()=>{const u=R()*TAU,k=Math.sqrt(R());const x=16*Math.pow(Math.sin(u),3),y=13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u);return[x/6.5*k,y/6.5*k+.3,(R()-.5)*1.1*(1-k*.7)]},
+ star:()=>{let x,y;do{x=R()*5.4-2.7;y=R()*5.4-2.7}while(!inside(x,y,STAR));return[x,y,(R()-.5)*.5]}};
+const SEC={home:'N',why:'globe',services:'galaxy',process:'helix',planner:'wave',work:'ring',creators:'heart',reviews:'star',faq:'globe',contact:'N'};
+const shapes={};for(const k in gen){const a=new Float32Array(C*3);for(let i=0;i<C;i++)a.set(gen[k](),i*3);shapes[k]=a}
+const pc=[[1,.86,.6],[.89,.7,.36],[1,.24,.55],[1,1,1]];
+for(let i=0;i<C;i++){const r=R(),p=pc[r<.5?0:r<.78?1:r<.9?2:3];cc.set(p,i*3);spd[i]=.025+R()*.05;sz[i]=.6+R()*1.6;
+ const a=R()*TAU,b=Math.acos(2*R()-1),d=10+R()*12;cur.set([d*Math.sin(b)*Math.cos(a),d*Math.cos(b),d*Math.sin(b)*Math.sin(a)],i*3)}
+let shape='N';tgt.set(shapes.N);
+const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(out,3));cg.setAttribute('color',new THREE.BufferAttribute(cc,3));cg.setAttribute('sz',new THREE.BufferAttribute(sz,1));
+const cmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,
+ uniforms:{uS:{value:renderer.getPixelRatio()*(small?34:30)},uO:{value:.8}},
+ vertexShader:'attribute float sz;varying vec3 vC;uniform float uS;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=uS*sz/-mv.z;gl_Position=projectionMatrix*mv;}',
+ fragmentShader:'varying vec3 vC;uniform float uO;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d);gl_FragColor=vec4(vC*(.6+a),a*a*uO);}'});
+const cloud=new THREE.Points(cg,cmat);scene.add(cloud);
+const morph=k=>{if(!k||k===shape)return;shape=k;tgt.set(shapes[k]);if(reduce)cur.set(tgt)};
+const cObs2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)morph(SEC[en.target.id])}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>cObs2.observe(s));
+addEventListener('nv-burst',()=>{for(let i=0;i<C*3;i++)cur[i]+=(R()-.5)*1.4});
+let nS=0;const cScale=new THREE.Vector3(1,1,1),cpos=new THREE.Vector3(),crot=new THREE.Euler();
+function cloudStep(){
+ for(let i=0;i<C;i++){const s=spd[i];for(let j=0;j<3;j++){const n=i*3+j;cur[n]+=(tgt[n]-cur[n])*s;out[n]=cur[n]+Math.sin(el*1.4+i*.7+j)*.025}}
+ cg.attributes.position.needsUpdate=true;
+ const isN=shape==='N';
+ if(isN){cloud.scale.lerp(cScale.set(1,1,1),.08);cloud.position.lerp(hero.position,.08);cloud.rotation.x+=(hero.rotation.x+mark.rotation.x-cloud.rotation.x)*.08;cloud.rotation.y+=(hero.rotation.y+mark.rotation.y-cloud.rotation.y)*.08;cloud.rotation.z=0}
+ else{cpos.set(0,W>860?-.1:.4,-1);cloud.position.lerp(cpos,.05);cloud.scale.lerp(cScale.set(1.55,1.55,1.55),.05);if(shape==='star'||shape==='heart'){const ty=Math.round(cloud.rotation.y/TAU)*TAU+Math.sin(el*.5)*.45;cloud.rotation.y+=(ty-cloud.rotation.y)*.05;cloud.rotation.x+=(0-cloud.rotation.x)*.06}else{cloud.rotation.y+=reduce?0:.003;cloud.rotation.x+=(.25-cloud.rotation.x)*.03}}
+ nS+=((isN?1:0)-nS)*.07;const v=Math.max(.001,nS*Math.min(1,el*.9));mark.scale.setScalar(v);frame.scale.setScalar(Math.max(.001,nS));frame2.scale.setScalar(Math.max(.001,nS));
+ cmat.uniforms.uO.value=isN?.55:.85;
+}
+let mx=0,my=0,sp=0,W=0,H=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const size=()=>{W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+const P=[];const clock=new THREE.Clock();let el=0;
+function frameDraw(){
+ const dt=Math.min(clock.getDelta(),.05);if(!reduce)el+=dt;
+ const max=document.documentElement.scrollHeight-H;const tgt=max>0?scrollY/max:0;sp=reduce?tgt:sp+(tgt-sp)*.08;
+ const wide=W>860, hx=wide?2.6:0, hy=wide?0:1.9;
+ const q=Math.min(1,sp*5);                           /* first screen → centre */
+ hero.position.set(hx*(1-q),hy*(1-q),-q*4);
+ hero.rotation.y=el*.25+sp*Math.PI*4+mx*.5;hero.rotation.x=-my*.3+Math.sin(el*.4)*.08;
+ mark.rotation.y=Math.sin(el*.6)*.25;frame.rotation.y=el*.4;frame2.rotation.z=el*.3;
+ for(let i=0;i<N;i++){const n=nodes[i],a=n.a+el*n.sp,r=n.r*(1+sp*1.2);P[i*3]=Math.cos(a)*r;P[i*3+1]=n.y*(1+sp*.4)+Math.sin(el+i)*.08;P[i*3+2]=Math.sin(a)*r;
+  dm.position.set(P[i*3],P[i*3+1],P[i*3+2]);dm.scale.setScalar(n.s*(1+.25*Math.sin(el*2+i)));dm.updateMatrix();nm.setMatrixAt(i,dm.matrix)}
+ nm.instanceMatrix.needsUpdate=true;
+ let k=0;for(let i=0;i<N;i++){const j=(i+7)%N;lp.set([P[i*3],P[i*3+1],P[i*3+2],P[j*3],P[j*3+1],P[j*3+2]],k);k+=6}
+ for(let i=0;i<N;i+=3){lp.set([P[i*3],P[i*3+1],P[i*3+2],0,0,0],k);k+=6}
+ lg.attributes.position.needsUpdate=true;
+ stars.rotation.y=el*.01+sp*.6;
+ cam.position.x+=(mx*.8-cam.position.x)*.05;cam.position.y+=(-my*.5-cam.position.y)*.05;cam.lookAt(0,0,0);
+ cloudStep();
+ renderer.render(scene,cam);
+}
+let on=true;
+const loop=()=>{if(on){frameDraw()}requestAnimationFrame(loop)};
+document.addEventListener('visibilitychange',()=>{on=!document.hidden;clock.getDelta()});
+if(reduce){frameDraw();addEventListener('scroll',()=>requestAnimationFrame(frameDraw),{passive:true});addEventListener('resize',()=>requestAnimationFrame(frameDraw))}else loop();
+}
+}
+</script>
+</body>
+</html>

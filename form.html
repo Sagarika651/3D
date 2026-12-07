@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let's Grow Your Brand</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body class="form-page-body">
+
+  <div class="form-card">
+    <h2 class="form-title">Let's Grow Your Brand</h2>
+    <p class="form-subtitle">
+      Fill in your details below and we'll reach out shortly.
+    </p>
+
+    <!-- Updated form action with Formspree endpoint -->
+    <form class="standalone-form" action="https://formspree.io/f/xkjwvljl" method="POST">
+      
+      <!-- Field 1: Full Name -->
+      <input type="text" name="full_name" placeholder="Full Name" required />
+      
+      <!-- Field 2: Email (Formspree uses this for Reply-To) -->
+      <input type="email" name="_replyto" placeholder="Email Address" required />
+      
+      <!-- Field 3: Phone Number -->
+      <input type="tel" name="phone" placeholder="Phone Number" required />
+      
+      <!-- Field 4: Message -->
+      <textarea name="message" rows="4" placeholder="Tell us about your brand goals..."></textarea>
+      
+      <!-- Optional: Custom Email Subject Line -->
+      <input type="hidden" name="_subject" value="New Brand Growth Submission!" />
+
+      <button type="submit" class="btn submit-btn">
+        Submit Request
+      </button>
+    </form>
+  </div>
+
+</body>
+</html>
